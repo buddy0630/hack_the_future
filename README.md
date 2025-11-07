@@ -19,7 +19,7 @@ npm run dev
 
 ## Mock API service
 
-All data access goes through `src/lib/api.ts`, which provides async functions that simulate a backend using in‑memory data:
+All data access goes through `src/lib/api.ts`, which provides async functions that simulate a backend using in-memory data:
 
 - `fetchIssues()`
 - `fetchIssueById(id)`

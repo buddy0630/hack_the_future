@@ -15,43 +15,56 @@ export function IssueCard({ issue, onVote, featured = false }: IssueCardProps) {
   const category = CATEGORIES.find((c) => c.value === issue.category);
   const timeAgo = getTimeAgo(issue.createdAt);
 
-  if (featured) {
-    return (
-      <article className="bg-white border border-neutral-300 overflow-hidden hover:shadow-lg transition-shadow">
-        <Link to={`/issue/${issue.id}`} className="block">
-          <div className="aspect-[16/9] bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center">
-            <div className="text-center p-4">
-              {category && (
-                <div className="text-4xl mb-2" aria-hidden="true">{category.icon}</div>
-              )}
-              <p className="text-neutral-600 text-sm">{issue.location}</p>
+  return (
+    <article
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-shadow ${
+        featured ? 'shadow-lg' : 'shadow-sm hover:shadow-md'
+      }`}
+    >
+      <Link to={`/issue/${issue.id}`} className="block">
+        <div className="aspect-[16/9] bg-gradient-to-br from-blue-100 to-blue-50 p-4">
+          <div className="flex h-full flex-col justify-between rounded-xl border border-dashed border-blue-200 p-4 text-sm text-neutral-600">
+            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-blue-700">
+              <span>{category?.label ?? 'Issue'}</span>
+              <span>{issue.district}</span>
             </div>
+            <div className="text-right text-sm font-medium text-neutral-700">{issue.location}</div>
           </div>
-        </Link>
-        <div className="p-4">
-          <div className="flex items-start justify-between gap-2 mb-2">
-            {category && (
-              <span className="text-neutral-600 uppercase tracking-wide text-xs">{category.label}</span>
-            )}
-            <StatusPill status={issue.status} size="sm" />
+        </div>
+      </Link>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
+              {category?.label ?? 'Issue'}
+            </p>
+            <Link to={`/issue/${issue.id}`} className="mt-1 block text-xl font-semibold text-neutral-900">
+              <span className="line-clamp-2 leading-snug group-hover:text-blue-600">{issue.title}</span>
+            </Link>
           </div>
-          <Link to={`/issue/${issue.id}`} className="block group mb-2">
-            <h3 className="text-neutral-900 group-hover:text-blue-600 transition-colors leading-tight">
-              {issue.title}
-            </h3>
-          </Link>
-          <p className="text-neutral-600 text-sm line-clamp-2 mb-3">
-            {issue.description}
-          </p>
-          <div className="flex items-center justify-between pt-3 border-t border-neutral-200">
-            <div className="flex items-center gap-3 text-neutral-600 text-sm">
-              <span className="flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                {timeAgo}
-              </span>
-              <span className="flex items-center gap-1">
-                <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+          <StatusPill status={issue.status} size="sm" />
+        </div>
+        <p className="mt-2 text-sm text-neutral-600 line-clamp-3">{issue.description}</p>
+        <div className="mt-4 flex flex-wrap gap-4 text-sm text-neutral-600">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="h-4 w-4" aria-hidden="true" />
+            {issue.district}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="h-4 w-4" aria-hidden="true" />
+            {timeAgo}
+          </span>
+        </div>
+        <div className="mt-auto pt-4">
+          <div className="flex items-center justify-between border-t border-neutral-200 pt-4 text-sm text-neutral-600">
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1.5">
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 {issue.commentCount}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="h-4 w-4" aria-hidden="true" />
+                {timeAgo}
               </span>
             </div>
             <VoteButton
@@ -60,65 +73,6 @@ export function IssueCard({ issue, onVote, featured = false }: IssueCardProps) {
               onVote={() => onVote(issue.id)}
               size="sm"
             />
-          </div>
-        </div>
-      </article>
-    );
-  }
-
-  return (
-    <article className="bg-white border-b border-neutral-300 p-4 md:p-6 hover:bg-neutral-50 transition-colors">
-      <div className="flex gap-4 md:gap-6">
-        {/* Thumbnail */}
-        <Link to={`/issue/${issue.id}`} className="hidden sm:block flex-shrink-0">
-          <div className="w-32 md:w-40 h-24 md:h-28 bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center border border-neutral-200">
-            {category && (
-              <span className="text-2xl md:text-3xl" aria-hidden="true">{category.icon}</span>
-            )}
-          </div>
-        </Link>
-
-        {/* Content */}
-        <div className="flex-1 min-w-0">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-2">
-            <div className="flex-1 min-w-0">
-              {category && (
-                <span className="text-neutral-600 uppercase tracking-wide text-xs inline-block mb-2">
-                  {category.label}
-                </span>
-              )}
-              <Link to={`/issue/${issue.id}`} className="block group">
-                <h3 className="text-neutral-900 group-hover:text-blue-600 transition-colors mb-2">
-                  {issue.title}
-                </h3>
-              </Link>
-              <p className="text-neutral-600 text-sm line-clamp-2 mb-3">
-                {issue.description}
-              </p>
-              <div className="flex flex-wrap items-center gap-3 text-neutral-600 text-sm">
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="truncate">{issue.location}</span>
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                  {timeAgo}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                  {issue.commentCount}
-                </span>
-              </div>
-            </div>
-            <div className="flex sm:flex-col items-center sm:items-end gap-2">
-              <StatusPill status={issue.status} size="sm" />
-              <VoteButton
-                votes={issue.votes}
-                hasVoted={issue.hasVoted}
-                onVote={() => onVote(issue.id)}
-                size="sm"
-              />
-            </div>
           </div>
         </div>
       </div>

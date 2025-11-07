@@ -12,10 +12,10 @@ export const DISTRICTS = [
 export const CATEGORIES: { value: IssueCategory; label: string; icon: string }[] = [
   { value: 'roads', label: 'Roads & Infrastructure', icon: '🛣️' },
   { value: 'safety', label: 'Public Safety', icon: '🚨' },
-  { value: 'public-spaces', label: 'Public Spaces', icon: '🏞️' },
-  { value: 'environment', label: 'Environment', icon: '🌳' },
-  { value: 'utilities', label: 'Utilities', icon: '💡' },
-  { value: 'youth-services', label: 'Youth Services', icon: '🎓' },
+  { value: 'public-spaces', label: 'Public Spaces', icon: '🌳' },
+  { value: 'environment', label: 'Environment', icon: '🌱' },
+  { value: 'utilities', label: 'Utilities', icon: '🔌' },
+  { value: 'youth-services', label: 'Youth Services', icon: '🎒' },
   { value: 'transportation', label: 'Transportation', icon: '🚌' },
   { value: 'housing', label: 'Housing', icon: '🏠' },
 ];
